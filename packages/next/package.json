@@ -1,6 +1,6 @@
 {
   "name": "@woofer-kit/next",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Next.js 15 App Router adapter for woofer",
   "license": "MIT",
   "type": "module",
