@@ -1,0 +1,24 @@
+{
+  "name": "create-woofer",
+  "version": "0.1.0",
+  "description": "Scaffold a new woofer project",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-woofer": "./dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.9.1",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3"
+  }
+}

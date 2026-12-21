@@ -1,0 +1,11 @@
+'use client';
+
+import { WooferProvider } from '@woofer/next/react';
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <WooferProvider config={{ userAgentPattern: /{{uaScheme}}(Android|IOS)/ }}>
+      {children}
+    </WooferProvider>
+  );
+}
