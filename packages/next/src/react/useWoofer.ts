@@ -1,6 +1,6 @@
 'use client';
 
-import { platform } from '@woofer/core';
+import { platform } from '@woofer-kit/core';
 
 import { useWooferContext } from './WooferProvider';
 

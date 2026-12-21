@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { WooferProvider } from '@woofer/next/react';
+import { WooferProvider } from '@woofer-kit/next/react';
 
 export const metadata: Metadata = {
   title: 'woofer example',

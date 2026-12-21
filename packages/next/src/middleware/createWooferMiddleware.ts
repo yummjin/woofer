@@ -1,7 +1,7 @@
 import type { NextMiddleware, NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
-import type { WooferSessionStore } from '@woofer/core';
+import type { WooferSessionStore } from '@woofer-kit/core';
 
 /** Options for createWooferMiddleware */
 export interface WooferMiddlewareConfig {

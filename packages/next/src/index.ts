@@ -9,5 +9,5 @@ export { createWooferRouteHandler } from './route/createWooferRouteHandler';
 export type { TokenFetcher, WooferRouteHandlerConfig } from './route/createWooferRouteHandler';
 
 // React client components are intentionally excluded from this barrel.
-// Import them from '@woofer/next/react' instead:
-//   import { WooferProvider, useWoofer, useBridge } from '@woofer/next/react';
+// Import them from '@woofer-kit/next/react' instead:
+//   import { WooferProvider, useWoofer, useBridge } from '@woofer-kit/next/react';

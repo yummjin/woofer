@@ -1,6 +1,6 @@
 'use client';
 
-import type { BridgeClient } from '@woofer/core';
+import type { BridgeClient } from '@woofer-kit/core';
 
 import { useWooferContext } from './WooferProvider';
 

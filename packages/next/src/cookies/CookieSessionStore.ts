@@ -1,4 +1,4 @@
-import type { WooferSessionStore } from '@woofer/core';
+import type { WooferSessionStore } from '@woofer-kit/core';
 
 /**
  * Next.js App Router cookie-based WooferSessionStore implementation.

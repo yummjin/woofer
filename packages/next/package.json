@@ -1,5 +1,5 @@
 {
-  "name": "@woofer/next",
+  "name": "@woofer-kit/next",
   "version": "0.1.0",
   "description": "Next.js 15 App Router adapter for woofer",
   "license": "MIT",
@@ -35,6 +35,16 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": ["dist"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yummjin/woofer",
+    "directory": "packages/next"
+  },
+  "homepage": "https://github.com/yummjin/woofer#readme",
+  "bugs": "https://github.com/yummjin/woofer/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
@@ -42,14 +52,14 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@woofer/core": "workspace:*",
+    "@woofer-kit/core": "^0.1.0",
     "next": ">=15.0.0",
     "react": ">=19.0.0",
     "react-dom": ">=19.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
-    "@woofer/core": "workspace:*",
+    "@woofer-kit/core": "workspace:*",
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

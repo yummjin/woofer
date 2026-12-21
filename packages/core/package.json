@@ -1,5 +1,5 @@
 {
-  "name": "@woofer/core",
+  "name": "@woofer-kit/core",
   "version": "0.1.0",
   "description": "Framework-agnostic WebView bridge core for woofer",
   "license": "MIT",
@@ -30,6 +30,16 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": ["dist"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yummjin/woofer",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/yummjin/woofer#readme",
+  "bugs": "https://github.com/yummjin/woofer/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",

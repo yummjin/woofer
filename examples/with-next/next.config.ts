@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@woofer/core', '@woofer/next'],
+  transpilePackages: ['@woofer-kit/core', '@woofer-kit/next'],
 };
 
 export default nextConfig;

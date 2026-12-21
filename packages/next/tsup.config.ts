@@ -13,7 +13,7 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   treeshake: true,
-  external: ['next', 'react', 'react-dom', '@woofer/core'],
+  external: ['next', 'react', 'react-dom', '@woofer-kit/core'],
   async onSuccess() {
     const { readFileSync, writeFileSync } = await import('node:fs');
     const directive = "'use client';\n";
