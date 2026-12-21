@@ -12,7 +12,7 @@ Register bridge commands once and call them from anywhere. No glue code, no plat
 | Package                              | Description                                                                 |
 | ------------------------------------ | --------------------------------------------------------------------------- |
 | [`@woofer/core`](./packages/core)    | Framework-agnostic bridge client, platform detection, and deeplink parser   |
-| [`@woofer/next`](./packages/next)    | Next.js 15 App Router adapter — middleware, cookie session, and React hooks |
+| [`@woofer/next`](./packages/next)    | Next.js 15 App Router adapter - middleware, cookie session, and React hooks |
 | [`create-woofer`](./packages/cli)    | Scaffold CLI to get started in seconds                                      |
 | [`woofer-android`](./native/android) | Android WebView shell library (Kotlin)                                      |
 | [`woofer-ios`](./native/ios)         | iOS WKWebView shell library (Swift)                                         |
@@ -130,7 +130,8 @@ await bridge.call("haptic", "light");
 const ok = await bridge.refreshToken();
 ```
 
-Commands are fully defined by you — woofer provides the transport, security validation, timeout handling, and callback plumbing.
+Commands are fully defined by developer.
+Woofer provides the transport, security validation, timeout handling, and callback plumbing.
 
 ## Development
 
