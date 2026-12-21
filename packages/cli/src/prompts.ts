@@ -8,60 +8,59 @@ export interface ScaffoldOptions {
 }
 
 /**
- * 대화형 프롬프트로 scaffold 옵션을 수집합니다.
- * 사용자가 취소(Ctrl+C)하면 프로세스를 종료합니다.
+ * Collects scaffold options via interactive prompts.
+ * Exits the process if the user cancels (Ctrl+C).
  */
 export async function runPrompts(initialName?: string): Promise<ScaffoldOptions> {
   p.intro('create-woofer - WebView shell scaffold');
 
   const projectName = initialName ?? (await p.text({
-    message: '프로젝트 이름을 입력하세요',
+    message: 'Project name',
     placeholder: 'my-app',
     validate: (v) => {
-      if (!v.trim()) return '프로젝트 이름을 입력해주세요';
-      if (!/^[a-z0-9-_]+$/i.test(v)) return '영문, 숫자, 하이픈, 언더스코어만 사용할 수 있어요';
+      if (!v.trim()) return 'Project name is required';
+      if (!/^[a-z0-9-_]+$/i.test(v)) return 'Only letters, numbers, hyphens, and underscores are allowed';
     },
   }));
 
   if (p.isCancel(projectName)) {
-    p.cancel('취소됐어요.');
+    p.cancel('Cancelled.');
     process.exit(0);
   }
 
-  // 현재는 Next.js만 지원하므로 select 대신 고정값 사용
   const framework = await p.select<{ value: 'next'; label: string }[], 'next'>({
-    message: '프레임워크를 선택하세요',
+    message: 'Select a framework',
     options: [
       { value: 'next', label: 'Next.js 15 (App Router)' },
     ],
   });
 
   if (p.isCancel(framework)) {
-    p.cancel('취소됐어요.');
+    p.cancel('Cancelled.');
     process.exit(0);
   }
 
   const packageName = await p.text({
-    message: '패키지 이름을 입력하세요',
+    message: 'Package name',
     placeholder: projectName as string,
     defaultValue: projectName as string,
   });
 
   if (p.isCancel(packageName)) {
-    p.cancel('취소됐어요.');
+    p.cancel('Cancelled.');
     process.exit(0);
   }
 
   const uaScheme = await p.text({
-    message: '네이티브 앱 UA 스킴을 입력하세요 (예: MyApp → MyAppAndroid / MyAppIOS)',
+    message: 'Native app UA scheme  (e.g. MyApp -> MyAppAndroid / MyAppIOS)',
     placeholder: 'MyApp',
     validate: (v) => {
-      if (!v.trim()) return 'UA 스킴을 입력해주세요';
+      if (!v.trim()) return 'UA scheme is required';
     },
   });
 
   if (p.isCancel(uaScheme)) {
-    p.cancel('취소됐어요.');
+    p.cancel('Cancelled.');
     process.exit(0);
   }
 

@@ -1,0 +1,21 @@
+'use client';
+
+import { useBridge, useWoofer } from '@woofer/next/react';
+
+export default function Page() {
+  const { isInApp, platform } = useWoofer();
+  const bridge = useBridge();
+
+  return (
+    <main>
+      <h1>{{packageName}}</h1>
+      <p>Android: {String(platform.isAndroid())}</p>
+      <p>iOS: {String(platform.isIOS())}</p>
+      {isInApp && (
+        <button onClick={() => bridge.call('haptic', 'light')}>
+          Haptic
+        </button>
+      )}
+    </main>
+  );
+}

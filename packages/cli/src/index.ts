@@ -11,9 +11,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 program
   .name('create-woofer')
-  .description('woofer 프로젝트를 빠르게 시작합니다')
+  .description('Scaffold a new woofer WebView shell project')
   .version('0.1.0')
-  .argument('[project-name]', '생성할 프로젝트 이름')
+  .argument('[project-name]', 'Name of the project to create')
   .action(async (projectName?: string) => {
     const options = await runPrompts(projectName);
     await scaffold(options);
@@ -35,32 +35,24 @@ async function scaffold(options: ScaffoldOptions): Promise<void> {
   const templateDir = path.join(__dirname, 'templates', framework);
 
   if (fs.existsSync(targetDir)) {
-    p.log.error(`"${projectName}" 디렉토리가 이미 존재해요.`);
+    p.log.error(`Directory "${projectName}" already exists.`);
     process.exit(1);
   }
 
   const spinner = p.spinner();
-  spinner.start('파일을 생성하는 중...');
+  spinner.start('Scaffolding project...');
 
   fs.mkdirSync(targetDir, { recursive: true });
-
   copyTemplateDir(templateDir, targetDir, { uaScheme, packageName });
 
-  spinner.stop('파일 생성 완료!');
+  spinner.stop('Done!');
 
   p.note(
-    [
-      `cd ${projectName}`,
-      'pnpm install',
-      'pnpm dev',
-    ].join('\n'),
-    '다음 단계',
+    [`cd ${projectName}`, 'pnpm install', 'pnpm dev'].join('\n'),
+    'Next steps',
   );
 
-  p.log.info('의존성을 추가해주세요:');
-  p.log.info('  pnpm add @woofer/core @woofer/next');
-
-  p.outro('woofer 프로젝트가 준비됐어요!');
+  p.outro('Your woofer project is ready!');
 }
 
 function copyTemplateDir(
@@ -72,11 +64,8 @@ function copyTemplateDir(
     return;
   }
 
-  const entries = fs.readdirSync(src, { withFileTypes: true });
-
-  for (const entry of entries) {
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const srcPath = path.join(src, entry.name);
-    // .template 확장자 제거
     const destName = entry.name.replace(/\.template$/, '');
     const destPath = path.join(dest, destName);
 
@@ -85,12 +74,9 @@ function copyTemplateDir(
       copyTemplateDir(srcPath, destPath, vars);
     } else {
       let content = fs.readFileSync(srcPath, 'utf-8');
-
-      // 템플릿 변수 치환
       for (const [key, value] of Object.entries(vars)) {
         content = content.replaceAll(`{{${key}}}`, value);
       }
-
       fs.writeFileSync(destPath, content, 'utf-8');
     }
   }
