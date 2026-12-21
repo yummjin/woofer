@@ -1,10 +1,10 @@
 # @woofer/next
 
-Next.js 15 App Router 어댑터 패키지.
+Next.js 15 App Router adapter package.
 
-SSR 쿠키 기반 토큰 관리, 미들웨어, BFF Route Handler factory, React 훅을 제공합니다.
+Provides SSR cookie-based token management, middleware, BFF Route Handler factory, and React hooks.
 
-## 설치
+## Installation
 
 ```bash
 pnpm add @woofer/core @woofer/next
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html>
       <body>
-        <WooferProvider config={{ userAgentPattern: /MyApp(Android|IOS)/ }}>
+        <WooferProvider config={{ userAgentPattern: 'MyApp(Android|IOS)' }}>
           {children}
         </WooferProvider>
       </body>

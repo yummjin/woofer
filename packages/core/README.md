@@ -1,11 +1,11 @@
 # @woofer/core
 
-Framework-agnostic 웹뷰 브릿지 코어 패키지.
+Framework-agnostic webview bridge core package.
 
-플랫폼 감지, 딥링크 파싱, 네이티브 브릿지 명령 호출을 담당합니다.
-Next.js, Remix, Vite 등 어떤 웹 프레임워크에서도 사용할 수 있습니다.
+Handles platform detection, deeplink parsing, and native bridge command calls.
+Works with any web framework — Next.js, Remix, Vite, and more.
 
-## 설치
+## Installation
 
 ```bash
 pnpm add @woofer/core
@@ -15,37 +15,37 @@ pnpm add @woofer/core
 
 ### BridgeClient
 
-웹→네이티브 명령 호출을 Promise로 래핑합니다.
+Wraps web-to-native command calls in Promises.
 
 ```typescript
 import { BridgeClient } from '@woofer/core';
 
 const bridge = new BridgeClient({ timeout: 5000 });
 
-// 네이티브 명령 호출
+// Call a native command
 await bridge.call('haptic', 'light');
 const result = await bridge.call<{ url: string }>('camera');
 
-// 토큰 갱신 (중복 요청 자동 합치기)
+// Refresh token (deduplicates concurrent requests automatically)
 const ok = await bridge.refreshToken();
 ```
 
 ### platform
 
-UA 기반 플랫폼 감지 유틸리티.
+UA-based platform detection utilities.
 
 ```typescript
 import { platform } from '@woofer/core';
 
 platform.isAndroid();       // true/false
 platform.isIOS();           // true/false
-platform.isInApp();         // window.Bridge 또는 UA 패턴으로 감지
+platform.isInApp();         // detected via window.WooferBridge or UA pattern
 platform.isAppUserAgent(navigator.userAgent, /MyApp(Android|IOS)/);
 ```
 
 ### parseDeeplink / buildDeeplink
 
-딥링크 URL 파싱 및 조립.
+Parse and build deeplink URLs.
 
 ```typescript
 import { parseDeeplink, buildDeeplink } from '@woofer/core';
@@ -59,7 +59,7 @@ const url = buildDeeplink('myapp', 'product/123', { ref: 'home' });
 
 ### WooferSessionStore
 
-세션 토큰 저장소 인터페이스. 직접 구현하거나 `@woofer/next`의 `CookieSessionStore`를 사용합니다.
+Session token store interface. Implement it yourself or use `CookieSessionStore` from `@woofer/next`.
 
 ```typescript
 import type { WooferSessionStore } from '@woofer/core';

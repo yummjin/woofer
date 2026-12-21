@@ -1,15 +1,15 @@
 # woofer-android
 
-Android WebView 쉘 라이브러리. Kotlin으로 작성되었습니다.
+Android WebView shell library written in Kotlin.
 
-## 요구사항
+## Requirements
 
 - Android SDK 26+
 - Kotlin 2.1+
 
-## 설치
+## Installation
 
-JitPack을 통해 배포됩니다:
+Distributed via JitPack:
 
 ```kotlin
 // settings.gradle.kts
@@ -27,7 +27,7 @@ dependencies {
 }
 ```
 
-## 사용법
+## Usage
 
 ```kotlin
 // MainActivity.kt
@@ -47,13 +47,13 @@ class MainActivity : AppCompatActivity() {
             .userAgent("MyAppAndroid")
             .session(CookieSessionStore(this, domain = "my-app.com"))
             .command("haptic") { webView, callbackName, payload ->
-                // 햅틱 피드백 구현
+                // Implement haptic feedback
             }
             .onLoginRequired {
                 startActivity(Intent(this, LoginActivity::class.java))
             }
             .onDeeplink { result ->
-                // result.host, result.path, result.params 활용
+                // Use result.host, result.path, result.params
             }
             .build()
 
@@ -63,9 +63,9 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-## 커스텀 명령 등록
+## Registering Custom Commands
 
-`WooferCommand`를 상속해 명령을 구현합니다:
+Extend `WooferCommand` to implement a command:
 
 ```kotlin
 import io.woofer.WooferCommand
@@ -81,13 +81,13 @@ class ShareCommand : WooferCommand() {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, "$title $url")
         }
-        webView.context.startActivity(Intent.createChooser(intent, "공유"))
+        webView.context.startActivity(Intent.createChooser(intent, "Share"))
 
         callbackName?.let { callback(webView, it) }
     }
 }
 
-// 등록
+// Register
 woofer = Woofer.Builder(this)
     .command("share", ShareCommand())
     .build()
