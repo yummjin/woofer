@@ -1,34 +1,31 @@
+<img src="woofer.png" alt="woofer" width="96" height="96">
+
 # woofer
 
-**woofer** — Web 서비스를 Android/iOS 네이티브 앱으로 증폭시키는 웹뷰 쉘 프레임워크.
+**All client in one.**
 
-기존 웹 서비스에 네이티브 앱 쉘을 얹어, 딥링크·인증·브릿지 명령을 한 패키지로 처리합니다.
+Manage your iOS, Android, and web clients from a single codebase.
+Register bridge commands once and call them from anywhere. No glue code, no platform-specific wiring.
 
----
+## Packages
 
-## 패키지
+| Package                              | Description                                                                 |
+| ------------------------------------ | --------------------------------------------------------------------------- |
+| [`@woofer/core`](./packages/core)    | Framework-agnostic bridge client, platform detection, and deeplink parser   |
+| [`@woofer/next`](./packages/next)    | Next.js 15 App Router adapter — middleware, cookie session, and React hooks |
+| [`create-woofer`](./packages/cli)    | Scaffold CLI to get started in seconds                                      |
+| [`woofer-android`](./native/android) | Android WebView shell library (Kotlin)                                      |
+| [`woofer-ios`](./native/ios)         | iOS WKWebView shell library (Swift)                                         |
 
-| 패키지 | 설명 |
-|---|---|
-| [`@woofer/core`](./packages/core) | Framework-agnostic 웹뷰 브릿지 코어 |
-| [`@woofer/next`](./packages/next) | Next.js 15 App Router 어댑터 |
-| [`create-woofer`](./packages/cli) | 프로젝트 scaffold CLI |
-| [`woofer-android`](./native/android) | Android WebView 쉘 라이브러리 (Kotlin) |
-| [`woofer-ios`](./native/ios) | iOS WKWebView 쉘 라이브러리 (Swift) |
+## Quick Start
 
----
-
-## 빠른 시작
-
-### Web (Next.js)
+**Scaffold a new project:**
 
 ```bash
 npx create-woofer my-app
-cd my-app
-pnpm dev
 ```
 
-또는 기존 Next.js 프로젝트에 직접 추가:
+**Or add to an existing Next.js project:**
 
 ```bash
 pnpm add @woofer/core @woofer/next
@@ -36,13 +33,17 @@ pnpm add @woofer/core @woofer/next
 
 ```tsx
 // app/layout.tsx
-import { WooferProvider } from '@woofer/next/react';
+import { WooferProvider } from "@woofer/next/react";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html>
       <body>
-        <WooferProvider config={{ userAgentPattern: /MyAppAndroid|MyAppIOS/ }}>
+        <WooferProvider config={{ userAgentPattern: "MyApp(Android|IOS)" }}>
           {children}
         </WooferProvider>
       </body>
@@ -53,124 +54,93 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ```ts
 // middleware.ts
-import { createWooferMiddleware } from '@woofer/next/middleware';
+import { createWooferMiddleware } from "@woofer/next/middleware";
 
 export default createWooferMiddleware({
-  publicPaths: ['/login', '/api/auth'],
-  loginPath: '/login',
+  publicPaths: ["/login", "/api/auth"],
+  loginPath: "/login",
 });
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
 ```
 
 ```tsx
-// app/page.tsx
-'use client';
-import { useBridge, useWoofer } from '@woofer/next/react';
+// any client component
+"use client";
+import { useBridge, useWoofer } from "@woofer/next/react";
 
 export default function Page() {
   const { isInApp } = useWoofer();
   const bridge = useBridge();
 
-  async function handleShare() {
-    await bridge.call('share', { title: 'Hello woofer!' });
-  }
-
   return (
     <div>
       <p>In native app: {String(isInApp)}</p>
-      {isInApp && <button onClick={handleShare}>Share</button>}
+      {isInApp && (
+        <button
+          onClick={() => bridge.call("share", { title: "Hello woofer!" })}
+        >
+          Share
+        </button>
+      )}
     </div>
   );
 }
 ```
 
----
-
-### Android
-
-`settings.gradle.kts`에 JitPack을 추가하고 의존성을 선언합니다:
+**Android:**
 
 ```kotlin
-// settings.gradle.kts
-dependencyResolutionManagement {
-    repositories {
-        maven { url = uri("https://jitpack.io") }
-    }
-}
-```
-
-```kotlin
-// app/build.gradle.kts
-dependencies {
-    implementation("io.github.yummjin:woofer-android:0.1.0")
-}
-```
-
-```kotlin
-// MainActivity.kt
 val woofer = Woofer.Builder()
     .webUrl("https://my-app.com")
     .scheme("myapp")
     .userAgent("MyAppAndroid")
     .session(CookieSessionStore(this))
+    .command("share", ShareCommand())
     .onLoginRequired { startActivity(Intent(this, LoginActivity::class.java)) }
     .build()
 
 setContentView(woofer.webView)
 ```
 
----
-
-### iOS
-
-`Package.swift` 의존성에 추가합니다:
+**iOS:**
 
 ```swift
-dependencies: [
-    .package(url: "https://github.com/yummjin/woofer-ios.git", from: "0.1.0")
-]
-```
-
-```swift
-// AppDelegate.swift
-import Woofer
-
 let vc = Woofer.Builder()
     .webURL(URL(string: "https://my-app.com")!)
     .scheme("myapp")
     .userAgent(suffix: "MyAppIOS")
     .session(CookieSessionStore())
-    .onLoginRequired { [weak self] in
-        self?.showLoginScreen()
-    }
+    .command("share", ShareCommand())
+    .onLoginRequired { [weak self] in self?.showLoginScreen() }
     .build()
 
 window?.rootViewController = vc
 ```
 
----
+## Bridge Commands
 
-## 개발
+Register a command on Android and iOS, then call it from your web app with a single line:
 
-```bash
-# 의존성 설치
-pnpm install
-
-# 전체 빌드
-pnpm build
-
-# 전체 테스트
-pnpm test
-
-# 린트
-pnpm lint
+```ts
+await bridge.call("share", { title: "Hello woofer!" });
+await bridge.call("haptic", "light");
+const ok = await bridge.refreshToken();
 ```
 
----
+Commands are fully defined by you — woofer provides the transport, security validation, timeout handling, and callback plumbing.
 
-## 라이선스
+## Development
+
+```bash
+pnpm install   # install dependencies
+pnpm build     # build all packages
+pnpm test      # run all tests
+pnpm lint      # lint all packages
+```
+
+## License
 
 MIT © [yummjin](https://github.com/yummjin)
