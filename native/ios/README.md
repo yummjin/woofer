@@ -93,7 +93,7 @@ let vc = Woofer.Builder()
 `window.WooferBridge` is automatically injected by the iOS shell:
 
 ```typescript
-// Handled automatically by @woofer/core BridgeClient
+// Handled automatically by @woofer-kit/core BridgeClient
 const bridge = new BridgeClient();
 await bridge.call('share', { title: 'Hello', url: 'https://...' });
 ```

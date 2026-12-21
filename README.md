@@ -11,8 +11,8 @@ Register bridge commands once and call them from anywhere. No glue code, no plat
 
 | Package                              | Description                                                                 |
 | ------------------------------------ | --------------------------------------------------------------------------- |
-| [`@woofer/core`](./packages/core)    | Framework-agnostic bridge client, platform detection, and deeplink parser   |
-| [`@woofer/next`](./packages/next)    | Next.js 15 App Router adapter - middleware, cookie session, and React hooks |
+| [`@woofer-kit/core`](./packages/core)    | Framework-agnostic bridge client, platform detection, and deeplink parser   |
+| [`@woofer-kit/next`](./packages/next)    | Next.js 15 App Router adapter - middleware, cookie session, and React hooks |
 | [`create-woofer`](./packages/cli)    | Scaffold CLI to get started in seconds                                      |
 | [`woofer-android`](./native/android) | Android WebView shell library (Kotlin)                                      |
 | [`woofer-ios`](./native/ios)         | iOS WKWebView shell library (Swift)                                         |
@@ -28,12 +28,12 @@ npx create-woofer my-app
 **Or add to an existing Next.js project:**
 
 ```bash
-pnpm add @woofer/core @woofer/next
+pnpm add @woofer-kit/core @woofer-kit/next
 ```
 
 ```tsx
 // app/layout.tsx
-import { WooferProvider } from "@woofer/next/react";
+import { WooferProvider } from "@woofer-kit/next/react";
 
 export default function RootLayout({
   children,
@@ -54,7 +54,7 @@ export default function RootLayout({
 
 ```ts
 // middleware.ts
-import { createWooferMiddleware } from "@woofer/next/middleware";
+import { createWooferMiddleware } from "@woofer-kit/next/middleware";
 
 export default createWooferMiddleware({
   publicPaths: ["/login", "/api/auth"],
@@ -69,7 +69,7 @@ export const config = {
 ```tsx
 // any client component
 "use client";
-import { useBridge, useWoofer } from "@woofer/next/react";
+import { useBridge, useWoofer } from "@woofer-kit/next/react";
 
 export default function Page() {
   const { isInApp } = useWoofer();

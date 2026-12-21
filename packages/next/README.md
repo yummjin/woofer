@@ -1,13 +1,27 @@
-# @woofer/next
+# @woofer-kit/next
 
-Next.js 15 App Router adapter package.
+[![npm](https://img.shields.io/npm/v/@woofer-kit/next)](https://www.npmjs.com/package/@woofer-kit/next)
+[![license](https://img.shields.io/npm/l/@woofer-kit/next)](./LICENSE)
+
+Next.js 15 App Router adapter for woofer.
 
 Provides SSR cookie-based token management, middleware, BFF Route Handler factory, and React hooks.
+Includes [`@woofer-kit/core`](https://www.npmjs.com/package/@woofer-kit/core) - no need to install it separately.
 
-## Installation
+## Getting Started
+
+**New project - scaffold everything at once:**
 
 ```bash
-pnpm add @woofer/core @woofer/next
+npx create-woofer my-app
+```
+
+**Existing Next.js project:**
+
+```bash
+npm install @woofer-kit/core @woofer-kit/next
+yarn add @woofer-kit/core @woofer-kit/next
+pnpm add @woofer-kit/core @woofer-kit/next
 ```
 
 ## API
@@ -16,7 +30,7 @@ pnpm add @woofer/core @woofer/next
 
 ```tsx
 // app/layout.tsx
-import { WooferProvider } from '@woofer/next/react';
+import { WooferProvider } from '@woofer-kit/next/react';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -34,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ```tsx
 // app/page.tsx
 'use client';
-import { useBridge, useWoofer } from '@woofer/next/react';
+import { useBridge, useWoofer } from '@woofer-kit/next/react';
 
 export default function Page() {
   const { isInApp } = useWoofer();
@@ -52,7 +66,7 @@ export default function Page() {
 
 ```ts
 // middleware.ts
-import { createWooferMiddleware } from '@woofer/next/middleware';
+import { createWooferMiddleware } from '@woofer-kit/next/middleware';
 
 export default createWooferMiddleware({
   publicPaths: ['/login', '/api/auth'],
@@ -70,7 +84,7 @@ export const config = {
 ```ts
 // app/api/auth/route.ts
 import { NextResponse } from 'next/server';
-import { setAuthCookies } from '@woofer/next/cookies';
+import { setAuthCookies } from '@woofer-kit/next/cookies';
 
 export async function GET(request: Request) {
   const token = await fetchTokenFromExternalAPI(request);
@@ -83,7 +97,7 @@ export async function GET(request: Request) {
 ### CookieSessionStore
 
 ```ts
-import { CookieSessionStore } from '@woofer/next/cookies';
+import { CookieSessionStore } from '@woofer-kit/next/cookies';
 
 const store = new CookieSessionStore('access_token', 900);
 const token = await store.getToken();
@@ -93,7 +107,7 @@ const token = await store.getToken();
 
 ```ts
 // app/api/auth/callback/route.ts
-import { CookieSessionStore, createWooferRouteHandler } from '@woofer/next';
+import { CookieSessionStore, createWooferRouteHandler } from '@woofer-kit/next';
 
 export const GET = createWooferRouteHandler({
   fetchToken: async (req) => {

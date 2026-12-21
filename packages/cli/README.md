@@ -32,6 +32,6 @@ my-app/
 
 ```bash
 cd my-app
-pnpm add @woofer/core @woofer/next next react react-dom
+pnpm add @woofer-kit/core @woofer-kit/next next react react-dom
 pnpm dev
 ```
