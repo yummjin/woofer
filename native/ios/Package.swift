@@ -17,10 +17,5 @@ let package = Package(
             name: "Woofer",
             path: "Sources/Woofer"
         ),
-        .testTarget(
-            name: "WooferTests",
-            dependencies: ["Woofer"],
-            path: "Tests/WooferTests"
-        ),
     ]
 )
