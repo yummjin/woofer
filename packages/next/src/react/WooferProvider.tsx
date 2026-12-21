@@ -52,10 +52,10 @@ export function WooferProvider({
       : undefined;
     const bridge = new BridgeClient({ ...config?.bridgeConfig, userAgentPattern: uaPattern });
     const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-    const isInApp = platform.isInApp(ua);
+    const isInApp = platform.isInApp(ua, uaPattern);
 
     return { bridge, isInApp, platform };
-  }, [config?.bridgeConfig, config?.userAgentPattern]);
+  }, [config?.bridgeConfig?.timeout, config?.userAgentPattern]);
 
   return <WooferContext.Provider value={value}>{children}</WooferContext.Provider>;
 }
