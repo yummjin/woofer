@@ -1,12 +1,6 @@
 import Foundation
 import WebKit
 
-/// 웹→네이티브 브릿지 메시지 핸들러.
-///
-/// `WKScriptMessageHandler`를 구현하여 JS의 `window.webkit.messageHandlers.woofer.postMessage()`
-/// 호출을 처리합니다.
-///
-/// 메시지 형식: `{ "name": "commandName", "payload": {...}, "callbackName": "..." }`
 final class WooferBridgeHandler: NSObject, WKScriptMessageHandler {
     private weak var webView: WKWebView?
     private let commands: [String: any WooferCommand]
@@ -68,14 +62,11 @@ final class WooferBridgeHandler: NSObject, WKScriptMessageHandler {
         } else {
             dataJson = "null"
         }
-
-        let js = "window['\(callbackName)']({\"success\":true,\"data\":\(dataJson)})"
-        webView?.evaluateJavaScript(js)
+        webView?.evaluateJavaScript("window['\(callbackName)']({\"success\":true,\"data\":\(dataJson)})")
     }
 
     private func sendError(callbackName: String, message: String) {
         let escaped = message.replacingOccurrences(of: "\"", with: "\\\"")
-        let js = "window['\(callbackName)']({\"success\":false,\"error\":\"\(escaped)\"})"
-        webView?.evaluateJavaScript(js)
+        webView?.evaluateJavaScript("window['\(callbackName)']({\"success\":false,\"error\":\"\(escaped)\"})")
     }
 }

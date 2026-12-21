@@ -5,9 +5,9 @@ import { platform } from '@woofer/core';
 import { useWooferContext } from './WooferProvider';
 
 /**
- * 현재 플랫폼 정보와 네이티브 앱 여부를 반환합니다.
+ * Returns current platform info and whether the user is inside a native app.
  *
- * @returns platform 유틸리티와 isInApp 플래그
+ * @returns platform utilities and isInApp flag
  *
  * @example
  * const { isInApp, platform } = useWoofer();

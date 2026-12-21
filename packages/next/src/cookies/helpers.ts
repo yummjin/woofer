@@ -1,19 +1,19 @@
 import type { NextRequest, NextResponse } from 'next/server';
 
-/** setAuthCookies 옵션 */
+/** Options for setAuthCookies */
 export interface TokenCookieOptions {
   /**
-   * 쿠키 이름
+   * Cookie name.
    * @default 'access_token'
    */
   cookieName?: string;
   /**
-   * 만료 시간 (초)
-   * @default 900 (15분)
+   * Expiry duration in seconds.
+   * @default 900 (15 minutes)
    */
   maxAge?: number;
   /**
-   * SameSite 속성
+   * SameSite attribute.
    * @default 'lax'
    */
   sameSite?: 'lax' | 'strict' | 'none';
@@ -23,11 +23,11 @@ const DEFAULT_COOKIE_NAME = 'access_token';
 const DEFAULT_MAX_AGE = 900;
 
 /**
- * NextResponse에 액세스 토큰 쿠키를 설정합니다.
+ * Sets the access token cookie on a NextResponse.
  *
- * @param response - 쿠키를 설정할 NextResponse
- * @param token - 저장할 액세스 토큰
- * @param options - 쿠키 옵션
+ * @param response - NextResponse to set the cookie on
+ * @param token - Access token to store
+ * @param options - Cookie options
  */
 export function setAuthCookies(
   response: NextResponse,
@@ -48,21 +48,21 @@ export function setAuthCookies(
 }
 
 /**
- * NextResponse에서 액세스 토큰 쿠키를 삭제합니다.
+ * Deletes the access token cookie from a NextResponse.
  *
- * @param response - 쿠키를 삭제할 NextResponse
- * @param cookieName - 삭제할 쿠키 이름 (기본: 'access_token')
+ * @param response - NextResponse to delete the cookie from
+ * @param cookieName - Cookie name to delete (default: 'access_token')
  */
 export function clearAuthCookies(response: NextResponse, cookieName?: string): void {
   response.cookies.delete(cookieName ?? DEFAULT_COOKIE_NAME);
 }
 
 /**
- * NextRequest에서 액세스 토큰을 꺼냅니다.
+ * Reads the access token from a NextRequest.
  *
- * @param request - 토큰을 읽을 NextRequest
- * @param cookieName - 읽을 쿠키 이름 (기본: 'access_token')
- * @returns 토큰 문자열 또는 없으면 null
+ * @param request - NextRequest to read the token from
+ * @param cookieName - Cookie name to read (default: 'access_token')
+ * @returns Token string, or null if not found
  */
 export function getAuthToken(request: NextRequest, cookieName?: string): string | null {
   return request.cookies.get(cookieName ?? DEFAULT_COOKIE_NAME)?.value ?? null;

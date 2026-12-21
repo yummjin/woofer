@@ -3,37 +3,37 @@ import { NextResponse } from 'next/server';
 
 import type { WooferSessionStore } from '@woofer/core';
 
-/** createWooferMiddleware 초기화 옵션 */
+/** Options for createWooferMiddleware */
 export interface WooferMiddlewareConfig {
   /**
-   * 인증 없이 접근 가능한 경로 목록.
-   * 접두사 매칭을 사용합니다 (예: '/login'은 '/login/callback'도 허용).
+   * Paths accessible without authentication.
+   * Uses prefix matching (e.g. '/login' also allows '/login/callback').
    */
   publicPaths?: string[];
   /**
-   * 인증되지 않은 요청을 리다이렉트할 경로
+   * Path to redirect unauthenticated requests to.
    * @default '/login'
    */
   loginPath?: string;
   /**
-   * 액세스 토큰 쿠키 이름
+   * Access token cookie name.
    * @default 'access_token'
    */
   cookieName?: string;
   /**
-   * 커스텀 세션 저장소. 없으면 쿠키에서 직접 토큰을 읽습니다.
+   * Custom session store. Falls back to reading the token directly from cookies if omitted.
    */
   sessionStore?: WooferSessionStore;
 }
 
 /**
- * Next.js 미들웨어 함수를 생성합니다.
+ * Creates a Next.js middleware function.
  *
- * 인증되지 않은 요청을 loginPath로 리다이렉트하고,
- * publicPaths에 해당하는 경로는 그대로 통과시킵니다.
+ * Redirects unauthenticated requests to loginPath and
+ * passes through requests that match publicPaths.
  *
- * @param config - 미들웨어 설정
- * @returns Next.js 미들웨어 함수
+ * @param config - Middleware configuration
+ * @returns Next.js middleware function
  *
  * @example
  * // middleware.ts

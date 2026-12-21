@@ -2,36 +2,36 @@ import { NextResponse } from 'next/server';
 
 import type { WooferSessionStore } from '@woofer/core';
 
-/** Route Handler가 외부 API에서 토큰을 받아오는 함수 */
+/** Function that fetches a token from an external API for the Route Handler */
 export type TokenFetcher = (request: Request) => Promise<{
   token: string;
   maxAge?: number;
 } | null>;
 
-/** createWooferRouteHandler 옵션 */
+/** Options for createWooferRouteHandler */
 export interface WooferRouteHandlerConfig {
   /**
-   * 외부 인증 API에서 토큰을 가져오는 함수
+   * Function that retrieves a token from an external auth API
    */
   fetchToken: TokenFetcher;
   /**
-   * 토큰을 저장할 세션 저장소
+   * Session store to persist the token
    */
   sessionStore: WooferSessionStore;
   /**
-   * 인증 성공 후 리다이렉트할 경로
+   * Path to redirect to after successful authentication.
    * @default '/'
    */
   redirectPath?: string;
 }
 
 /**
- * 인증 콜백 처리용 App Router Route Handler를 생성합니다.
+ * Creates an App Router Route Handler for handling auth callbacks.
  *
- * OAuth 콜백이나 소셜 로그인 처리에 사용합니다.
- * 토큰을 세션 저장소에 저장하고 redirectPath로 리다이렉트합니다.
+ * Use for OAuth callbacks or social login flows.
+ * Stores the token in the session store and redirects to redirectPath.
  *
- * @param config - Route Handler 설정
+ * @param config - Route Handler configuration
  * @returns Next.js App Router Route Handler (GET)
  *
  * @example

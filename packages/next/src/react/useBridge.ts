@@ -5,11 +5,11 @@ import type { BridgeClient } from '@woofer/core';
 import { useWooferContext } from './WooferProvider';
 
 /**
- * BridgeClient 인스턴스를 반환합니다.
+ * Returns the BridgeClient instance.
  *
- * WooferProvider가 생성한 싱글톤 인스턴스를 공유합니다.
+ * Shares the singleton instance created by WooferProvider.
  *
- * @returns BridgeClient 인스턴스
+ * @returns BridgeClient instance
  *
  * @example
  * const bridge = useBridge();

@@ -5,15 +5,15 @@ import React, { createContext, useContext, useMemo } from 'react';
 import { BridgeClient, platform } from '@woofer/core';
 import type { WooferBridgeConfig } from '@woofer/core';
 
-/** WooferProvider 설정 */
+/** WooferProvider configuration */
 export interface WooferConfig {
   /**
-   * BridgeClient 초기화 옵션
+   * BridgeClient initialization options
    */
   bridgeConfig?: WooferBridgeConfig;
   /**
-   * 네이티브 앱 UA 식별 패턴 (정규식 문자열)
-   * Server Component에서 prop으로 전달할 수 있도록 string으로 받습니다.
+   * UA pattern for identifying the native app (regex string).
+   * Accepted as a string so it can be passed as a prop from a Server Component.
    * @default 'ReactNative|Woofer(Android|IOS)'
    */
   userAgentPattern?: string;
@@ -28,14 +28,14 @@ interface WooferContextValue {
 const WooferContext = createContext<WooferContextValue | null>(null);
 
 /**
- * woofer 기능을 하위 컴포넌트에 제공하는 Context Provider.
+ * Context Provider that exposes woofer functionality to child components.
  *
- * BridgeClient 인스턴스와 플랫폼 감지 결과를 공유합니다.
- * 앱 루트 layout에 한 번만 배치합니다.
+ * Shares the BridgeClient instance and platform detection result.
+ * Place once at the app root layout.
  *
  * @example
  * // app/layout.tsx
- * <WooferProvider config={{ userAgentPattern: /MyApp(Android|IOS)/ }}>
+ * <WooferProvider config={{ userAgentPattern: 'MyApp(Android|IOS)' }}>
  *   {children}
  * </WooferProvider>
  */
@@ -60,12 +60,12 @@ export function WooferProvider({
   return <WooferContext.Provider value={value}>{children}</WooferContext.Provider>;
 }
 
-/** @internal WooferContext 접근 훅 */
+/** @internal Hook to access WooferContext */
 export function useWooferContext(): WooferContextValue {
   const ctx = useContext(WooferContext);
 
   if (!ctx) {
-    throw new Error('useWoofer / useBridge는 WooferProvider 하위에서만 사용할 수 있습니다.');
+    throw new Error('useWoofer / useBridge must be used inside a WooferProvider.');
   }
 
   return ctx;

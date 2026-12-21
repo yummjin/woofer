@@ -5,12 +5,6 @@ import android.content.Context
 import android.webkit.WebSettings
 import android.webkit.WebView
 
-/**
- * Woofer 설정이 적용된 WebView 래퍼.
- *
- * JavaScript, DOM 스토리지, 혼합 콘텐츠 허용 등 웹뷰 쉘에 필요한
- * 기본 설정과 브릿지 핸들러 등록을 처리합니다.
- */
 @SuppressLint("SetJavaScriptEnabled")
 class WooferWebView(
     context: Context,
@@ -44,10 +38,9 @@ class WooferWebView(
             commands = config.commands,
             onLoginRequired = config.onLoginRequired,
         )
-        addJavascriptInterface(handler, "Android")
+        addJavascriptInterface(handler, "WooferBridge")
     }
 
-    /** 설정된 webUrl을 로드합니다. */
     fun loadApp() {
         loadUrl(config.webUrl)
     }

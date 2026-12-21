@@ -1,10 +1,6 @@
 import UIKit
 import WebKit
 
-/// Woofer 웹뷰를 담는 UIViewController.
-///
-/// `Woofer.Builder.build()`로 생성합니다.
-/// 이 ViewController를 직접 초기화하지 말고 Builder를 사용하세요.
 public final class WooferViewController: UIViewController {
     private let config: WooferConfig
     private var webView: WKWebView!
@@ -18,7 +14,7 @@ public final class WooferViewController: UIViewController {
 
     @available(*, unavailable)
     required init?(coder: NSCoder) {
-        fatalError("WooferViewController는 코드로만 초기화할 수 있어요")
+        fatalError("Use Woofer.Builder to create WooferViewController")
     }
 
     public override func viewDidLoad() {
@@ -30,7 +26,6 @@ public final class WooferViewController: UIViewController {
     private func setupWebView() {
         let configuration = WKWebViewConfiguration()
 
-        // 브릿지 핸들러 등록
         bridgeHandler = WooferBridgeHandler(
             webView: WKWebView(frame: .zero, configuration: configuration),
             commands: config.commands,
@@ -38,10 +33,9 @@ public final class WooferViewController: UIViewController {
         )
         configuration.userContentController.add(bridgeHandler, name: "woofer")
 
-        // 브릿지 초기화 스크립트 주입 - window.Bridge를 통해 웹에서 명령을 호출할 수 있게 해요
         let bridgeScript = WKUserScript(
             source: """
-            window.Bridge = {
+            window.WooferBridge = {
                 call: function(name, payload, callbackName) {
                     window.webkit.messageHandlers.woofer.postMessage({
                         name: name,
@@ -62,7 +56,6 @@ public final class WooferViewController: UIViewController {
         webView = WKWebView(frame: view.bounds, configuration: configuration)
         webView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
 
-        // UA 접미사 추가
         webView.evaluateJavaScript("navigator.userAgent") { [weak self] result, _ in
             guard let self, let ua = result as? String else { return }
             self.webView.customUserAgent = "\(ua) \(self.config.userAgentSuffix)"
