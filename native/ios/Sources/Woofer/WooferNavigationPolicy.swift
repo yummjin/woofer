@@ -31,7 +31,7 @@ func resolveNavigationPolicy(url: URL, baseURL: URL, scheme: String) -> Navigati
         return .allow
     }
 
-    // 외부 URL은 기본적으로 차단해요 — 필요하면 WooferNavigationDelegate에서 외부 브라우저로 열 수 있어요
+    // 외부 URL은 기본적으로 차단해요 - 필요하면 WooferNavigationDelegate에서 외부 브라우저로 열 수 있어요
     return .cancel
 }
 

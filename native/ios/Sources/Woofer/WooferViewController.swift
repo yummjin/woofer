@@ -38,7 +38,7 @@ public final class WooferViewController: UIViewController {
         )
         configuration.userContentController.add(bridgeHandler, name: "woofer")
 
-        // 브릿지 초기화 스크립트 주입 — window.Bridge를 통해 웹에서 명령을 호출할 수 있게 해요
+        // 브릿지 초기화 스크립트 주입 - window.Bridge를 통해 웹에서 명령을 호출할 수 있게 해요
         let bridgeScript = WKUserScript(
             source: """
             window.Bridge = {

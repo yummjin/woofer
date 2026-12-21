@@ -12,9 +12,9 @@ pnpm create woofer my-app
 
 인터랙티브 프롬프트가 실행되며 다음 항목을 묻습니다:
 
-1. **프레임워크 선택** — 현재 Next.js 15만 지원
-2. **패키지 이름** — `package.json`의 name 필드
-3. **UA 스킴** — 네이티브 앱 UserAgent 식별자 (예: `MyApp` → `MyAppAndroid` / `MyAppIOS`)
+1. **프레임워크 선택** - 현재 Next.js 15만 지원
+2. **패키지 이름** - `package.json`의 name 필드
+3. **UA 스킴** - 네이티브 앱 UserAgent 식별자 (예: `MyApp` → `MyAppAndroid` / `MyAppIOS`)
 
 ## 생성되는 파일
 

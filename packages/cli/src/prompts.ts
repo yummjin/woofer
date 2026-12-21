@@ -12,7 +12,7 @@ export interface ScaffoldOptions {
  * 사용자가 취소(Ctrl+C)하면 프로세스를 종료합니다.
  */
 export async function runPrompts(initialName?: string): Promise<ScaffoldOptions> {
-  p.intro('create-woofer — WebView shell scaffold');
+  p.intro('create-woofer - WebView shell scaffold');
 
   const projectName = initialName ?? (await p.text({
     message: '프로젝트 이름을 입력하세요',

@@ -12,7 +12,7 @@ const DEFAULT_UA_PATTERN = /ReactNative|Woofer(Android|IOS)/;
 export class BridgeClient {
   private readonly config: Required<WooferBridgeConfig>;
   private callbackCounter = 0;
-  /** 진행 중인 refreshToken Promise — 중복 요청을 하나로 합칩니다 */
+  /** 진행 중인 refreshToken Promise - 중복 요청을 하나로 합칩니다 */
   private refreshingPromise: Promise<boolean> | null = null;
 
   constructor(config?: WooferBridgeConfig) {

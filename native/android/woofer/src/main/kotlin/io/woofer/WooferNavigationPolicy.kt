@@ -32,7 +32,7 @@ fun resolveNavigationPolicy(url: String, baseUrl: String, scheme: String): Navig
         return NavigationDecision.ALLOW
     }
 
-    // 외부 URL은 기본적으로 차단합니다 — 필요하면 WooferWebViewClient에서 외부 브라우저로 열 수 있어요
+    // 외부 URL은 기본적으로 차단합니다 - 필요하면 WooferWebViewClient에서 외부 브라우저로 열 수 있어요
     return NavigationDecision.CANCEL
 }
 
