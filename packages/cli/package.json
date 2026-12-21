@@ -11,7 +11,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node scripts/copy-templates.mjs",
     "dev": "tsup --watch",
     "lint": "tsc --noEmit"
   },

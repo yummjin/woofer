@@ -32,13 +32,15 @@ interface ScaffoldOptions {
   framework: 'next';
   uaScheme: string;
   packageName: string;
+  webUrl: string;
 }
 
 async function scaffold(options: ScaffoldOptions): Promise<void> {
-  const { projectName, framework, uaScheme, packageName } = options;
+  const { projectName, framework, uaScheme, packageName, webUrl } = options;
 
   const targetDir = path.resolve(process.cwd(), projectName);
   const templateDir = path.join(__dirname, 'templates', framework);
+  const nativeTemplateDir = path.join(__dirname, 'templates', 'native');
 
   if (fs.existsSync(targetDir)) {
     p.log.error(`Directory "${projectName}" already exists.`);
@@ -49,12 +51,29 @@ async function scaffold(options: ScaffoldOptions): Promise<void> {
   spinner.start('Scaffolding project...');
 
   fs.mkdirSync(targetDir, { recursive: true });
-  copyTemplateDir(templateDir, targetDir, { uaScheme, packageName });
+  const packagePath = packageName.replaceAll('.', '/');
+  const webHost = new URL(webUrl).hostname;
+  copyTemplateDir(templateDir, targetDir, {
+    uaScheme,
+    packageName,
+    packagePath,
+    projectName,
+    webUrl,
+    webHost,
+  });
+  copyTemplateDir(nativeTemplateDir, targetDir, {
+    uaScheme,
+    packageName,
+    packagePath,
+    projectName,
+    webUrl,
+    webHost,
+  });
 
   spinner.stop('Done!');
 
   p.note(
-    [`cd ${projectName}`, 'pnpm install', 'pnpm dev'].join('\n'),
+    [`cd ${projectName}`, 'pnpm install', 'pnpm sync', 'pnpm dev'].join('\n'),
     'Next steps',
   );
 
@@ -72,18 +91,26 @@ function copyTemplateDir(
 
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
     const srcPath = path.join(src, entry.name);
-    const destName = entry.name.replace(/\.template$/, '');
+    const destName = entry.name
+      .replace(/\.template$/, '')
+      .replaceAll('{{projectName}}', vars.projectName)
+      .replaceAll('{{packageName}}', vars.packageName)
+      .replaceAll('{{packagePath}}', vars.packagePath);
     const destPath = path.join(dest, destName);
 
     if (entry.isDirectory()) {
       fs.mkdirSync(destPath, { recursive: true });
       copyTemplateDir(srcPath, destPath, vars);
     } else {
-      let content = fs.readFileSync(srcPath, 'utf-8');
-      for (const [key, value] of Object.entries(vars)) {
-        content = content.replaceAll(`{{${key}}}`, value);
+      if (srcPath.endsWith('.template')) {
+        let content = fs.readFileSync(srcPath, 'utf-8');
+        for (const [key, value] of Object.entries(vars)) {
+          content = content.replaceAll(`{{${key}}}`, value);
+        }
+        fs.writeFileSync(destPath, content, 'utf-8');
+      } else {
+        fs.copyFileSync(srcPath, destPath);
       }
-      fs.writeFileSync(destPath, content, 'utf-8');
     }
   }
 }

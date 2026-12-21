@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 
 interface SyncIosInfoPlistOptions {
   projectDir: string;
@@ -23,6 +23,16 @@ async function readInfoPlist(projectDir: string): Promise<{ plistPath: string; c
     path.join(projectDir, 'ios', 'Info.plist'),
     path.join(projectDir, 'ios', 'Runner', 'Info.plist'),
   ];
+
+  try {
+    const entries = await readdir(path.join(projectDir, 'ios'), { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isDirectory() && entry.name.endsWith('.xcodeproj')) continue;
+      if (entry.isDirectory()) candidates.push(path.join(projectDir, 'ios', entry.name, 'Info.plist'));
+    }
+  } catch {
+    // Existing candidates still provide the useful failure behavior.
+  }
 
   for (const candidate of candidates) {
     try {

@@ -1,0 +1,24 @@
+export default {
+  name: '{{projectName}}',
+  slug: '{{projectName}}',
+  version: '1.0.0',
+  scheme: '{{uaScheme}}',
+  webUrl: '{{webUrl}}',
+  orientation: 'portrait',
+  icon: 'assets/icon.png',
+  splash: {
+    image: 'assets/splash.png',
+    backgroundColor: '#ffffff',
+    resizeMode: 'contain',
+  },
+  ios: {
+    bundleIdentifier: '{{packageName}}',
+    deploymentTarget: '15.0',
+    buildNumber: '1',
+  },
+  android: {
+    package: '{{packageName}}',
+    minSdkVersion: 26,
+    versionCode: 1,
+  },
+} as const;

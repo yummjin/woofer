@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 
 interface SyncIosPbxprojOptions {
   projectDir: string;
@@ -11,6 +11,17 @@ async function readPbxproj(projectDir: string): Promise<{ pbxPath: string; conte
     path.join(projectDir, 'ios', 'Runner.xcodeproj', 'project.pbxproj'),
     path.join(projectDir, 'ios', 'project.pbxproj'),
   ];
+
+  try {
+    const entries = await readdir(path.join(projectDir, 'ios'), { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isDirectory() && entry.name.endsWith('.xcodeproj')) {
+        candidates.push(path.join(projectDir, 'ios', entry.name, 'project.pbxproj'));
+      }
+    }
+  } catch {
+    // Try the known project paths below.
+  }
 
   for (const candidate of candidates) {
     try {

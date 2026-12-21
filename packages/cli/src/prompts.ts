@@ -5,6 +5,7 @@ export interface ScaffoldOptions {
   framework: 'next';
   uaScheme: string;
   packageName: string;
+  webUrl: string;
 }
 
 /**
@@ -64,10 +65,29 @@ export async function runPrompts(initialName?: string): Promise<ScaffoldOptions>
     process.exit(0);
   }
 
+  const webUrl = await p.text({
+    message: 'Web app URL',
+    placeholder: 'https://example.com',
+    defaultValue: 'http://localhost:3000',
+    validate: (v) => {
+      try {
+        new URL(v);
+      } catch {
+        return 'Enter a valid URL';
+      }
+    },
+  });
+
+  if (p.isCancel(webUrl)) {
+    p.cancel('Cancelled.');
+    process.exit(0);
+  }
+
   return {
     projectName: projectName as string,
     framework: framework as unknown as 'next',
     packageName: packageName as string,
     uaScheme: uaScheme as string,
+    webUrl: webUrl as string,
   };
 }

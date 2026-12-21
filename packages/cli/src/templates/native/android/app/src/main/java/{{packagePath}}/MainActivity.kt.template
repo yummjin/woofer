@@ -1,0 +1,23 @@
+package {{packageName}}
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import io.woofer.CookieSessionStore
+import io.woofer.Woofer
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val woofer = Woofer.Builder(this)
+            .webUrl("{{webUrl}}")
+            .scheme("{{uaScheme}}")
+            .userAgent("{{uaScheme}}Android")
+            .session(CookieSessionStore(this, domain = "{{webHost}}"))
+            .onLoginRequired {
+                // Connect this callback to your app's login screen.
+            }
+            .build()
+        setContentView(woofer.webView)
+        woofer.webView.loadApp()
+    }
+}

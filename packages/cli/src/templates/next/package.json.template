@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "sync": "woofer sync",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
+    "woofer": "^0.1.0",
     "@woofer-kit/core": "latest",
     "@woofer-kit/next": "latest",
     "next": "^15.0.0",
