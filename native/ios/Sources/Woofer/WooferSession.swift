@@ -31,7 +31,7 @@ public final class CookieSessionStore: WooferSessionStore {
             .domain: domain,
             .path: "/",
             .secure: "TRUE",
-            .httpOnly: "YES",
+            HTTPCookiePropertyKey("HttpOnly"): "YES",
         ]
         properties[.expires] = Date().addingTimeInterval(TimeInterval(maxAge))
 
