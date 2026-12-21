@@ -28,10 +28,10 @@ export async function runPrompts(initialName?: string): Promise<ScaffoldOptions>
     process.exit(0);
   }
 
-  const framework = await p.select<{ value: 'next'; label: string }[], 'next'>({
+  const framework = await p.select({
     message: 'Select a framework',
     options: [
-      { value: 'next', label: 'Next.js 15 (App Router)' },
+      { value: 'next' as const, label: 'Next.js 15 (App Router)' },
     ],
   });
 
@@ -66,7 +66,7 @@ export async function runPrompts(initialName?: string): Promise<ScaffoldOptions>
 
   return {
     projectName: projectName as string,
-    framework: framework as 'next',
+    framework: framework as unknown as 'next',
     packageName: packageName as string,
     uaScheme: uaScheme as string,
   };

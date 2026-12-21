@@ -3,23 +3,29 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import * as p from '@clack/prompts';
-import { program } from 'commander';
 
 import { runPrompts } from './prompts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-program
-  .name('create-woofer')
-  .description('Scaffold a new woofer WebView shell project')
-  .version('0.1.0')
-  .argument('[project-name]', 'Name of the project to create')
-  .action(async (projectName?: string) => {
-    const options = await runPrompts(projectName);
-    await scaffold(options);
-  });
+const args = process.argv.slice(2);
 
-program.parse();
+if (args[0] === '--version' || args[0] === '-v') {
+  console.log('0.1.0');
+  process.exit(0);
+}
+
+if (args[0] === '--help' || args[0] === '-h') {
+  console.log('Usage: create-woofer [project-name]');
+  process.exit(0);
+}
+
+const projectName = args[0] && !args[0].startsWith('-') ? args[0] : undefined;
+
+(async () => {
+  const options = await runPrompts(projectName);
+  await scaffold(options);
+})();
 
 interface ScaffoldOptions {
   projectName: string;
