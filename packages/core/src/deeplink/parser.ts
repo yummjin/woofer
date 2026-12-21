@@ -6,22 +6,22 @@ export interface DeeplinkResult {
 }
 
 export function parseDeeplink(url: string, scheme: string): DeeplinkResult | null {
-  const normalized = url.replace(/^([a-z][a-z0-9+\-.]*):\/\//i, 'https://');
+  const schemeMatch = url.match(/^([a-z][a-z0-9+\-.]*):\/\//i);
+  if (!schemeMatch || schemeMatch[1].toLowerCase() !== scheme.toLowerCase()) {
+    return null;
+  }
+
+  const extractedScheme = schemeMatch[1].toLowerCase();
 
   let parsed: URL;
   try {
-    parsed = new URL(normalized);
+    parsed = new URL(url.replace(schemeMatch[0], 'https://'));
   } catch {
     return null;
   }
 
-  const extractedScheme = url.match(/^([a-z][a-z0-9+\-.]*):\/\//i)?.[1];
-  if (!extractedScheme || extractedScheme.toLowerCase() !== scheme.toLowerCase()) {
-    return null;
-  }
-
   return {
-    scheme: extractedScheme.toLowerCase(),
+    scheme: extractedScheme,
     host: parsed.hostname,
     pathname: parsed.pathname,
     searchParams: parsed.searchParams,

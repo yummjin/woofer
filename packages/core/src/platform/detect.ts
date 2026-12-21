@@ -1,22 +1,23 @@
-const DEFAULT_UA_PATTERN = /ReactNative|Woofer(Android|IOS)/;
+export const DEFAULT_UA_PATTERN = /ReactNative|Woofer(Android|IOS)/;
+
+function getUA(ua?: string): string {
+  return ua ?? (typeof navigator !== 'undefined' ? navigator.userAgent : '');
+}
 
 export const platform = {
   isAndroid(ua?: string): boolean {
-    const agent = ua ?? (typeof navigator !== 'undefined' ? navigator.userAgent : '');
-    return /Android/i.test(agent);
+    return /Android/i.test(getUA(ua));
   },
 
   isIOS(ua?: string): boolean {
-    const agent = ua ?? (typeof navigator !== 'undefined' ? navigator.userAgent : '');
-    return /iPhone|iPad|iPod/i.test(agent);
+    return /iPhone|iPad|iPod/i.test(getUA(ua));
   },
 
-  isInApp(ua?: string): boolean {
+  isInApp(ua?: string, pattern?: RegExp): boolean {
     if (typeof window !== 'undefined' && 'WooferBridge' in window) {
       return true;
     }
-    const agent = ua ?? (typeof navigator !== 'undefined' ? navigator.userAgent : '');
-    return DEFAULT_UA_PATTERN.test(agent);
+    return (pattern ?? DEFAULT_UA_PATTERN).test(getUA(ua));
   },
 
   isAppUserAgent(ua: string, pattern?: RegExp): boolean {

@@ -1,7 +1,7 @@
+import { DEFAULT_UA_PATTERN } from '../platform/detect';
 import type { BridgeCallback, NativeBridge, WooferBridgeConfig } from './types';
 
 const DEFAULT_TIMEOUT = 10_000;
-const DEFAULT_UA_PATTERN = /ReactNative|Woofer(Android|IOS)/;
 
 export class BridgeClient {
   private readonly config: Required<WooferBridgeConfig>;

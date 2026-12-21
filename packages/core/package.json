@@ -6,22 +6,27 @@
   "type": "module",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
     "./bridge": {
+      "types": "./dist/bridge/index.d.ts",
       "import": "./dist/bridge/index.js",
       "require": "./dist/bridge/index.cjs"
     },
     "./platform": {
+      "types": "./dist/platform/index.d.ts",
       "import": "./dist/platform/index.js",
       "require": "./dist/platform/index.cjs"
     },
     "./deeplink": {
+      "types": "./dist/deeplink/index.d.ts",
       "import": "./dist/deeplink/index.js",
       "require": "./dist/deeplink/index.cjs"
     },
     "./session": {
+      "types": "./dist/session/index.d.ts",
       "import": "./dist/session/index.js",
       "require": "./dist/session/index.cjs"
     }
