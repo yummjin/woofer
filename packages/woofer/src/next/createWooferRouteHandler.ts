@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import type { WooferSessionStore } from '@woofer-kit/core';
+import type { WooferSessionStore } from '../session/types';
 
 /** Function that fetches a token from an external API for the Route Handler */
 export type TokenFetcher = (request: Request) => Promise<{

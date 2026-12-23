@@ -5,43 +5,43 @@ vi.mock('node:fs', async (importOriginal) => {
   return { ...actual, existsSync: vi.fn() };
 });
 
-vi.mock('../../packages/woofer/src/config/loadConfig', () => ({
+vi.mock('../src/config/loadConfig', () => ({
   loadConfig: vi.fn(),
 }));
 
-vi.mock('../../packages/woofer/src/sync/validateAssets', () => ({
+vi.mock('../src/sync/validateAssets', () => ({
   validateAssets: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../packages/woofer/src/sync/ios/syncIosInfoPlist', () => ({
+vi.mock('../src/sync/ios/syncIosInfoPlist', () => ({
   syncIosInfoPlist: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../packages/woofer/src/sync/ios/syncIosPbxproj', () => ({
+vi.mock('../src/sync/ios/syncIosPbxproj', () => ({
   syncIosPbxproj: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../packages/woofer/src/sync/ios/syncIosIcons', () => ({
+vi.mock('../src/sync/ios/syncIosIcons', () => ({
   syncIosIcons: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../packages/woofer/src/sync/ios/syncIosSplash', () => ({
+vi.mock('../src/sync/ios/syncIosSplash', () => ({
   syncIosSplash: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../packages/woofer/src/sync/android/syncAndroidStrings', () => ({
+vi.mock('../src/sync/android/syncAndroidStrings', () => ({
   syncAndroidStrings: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../packages/woofer/src/sync/android/syncAndroidBuildGradle', () => ({
+vi.mock('../src/sync/android/syncAndroidBuildGradle', () => ({
   syncAndroidBuildGradle: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../packages/woofer/src/sync/android/syncAndroidIcons', () => ({
+vi.mock('../src/sync/android/syncAndroidIcons', () => ({
   syncAndroidIcons: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('../../packages/woofer/src/sync/android/syncAndroidSplash', () => ({
+vi.mock('../src/sync/android/syncAndroidSplash', () => ({
   syncAndroidSplash: vi.fn().mockResolvedValue(undefined),
 }));
 
@@ -65,14 +65,14 @@ describe('sync', () => {
   it('ios/ 디렉터리가 없으면 에러 메시지를 출력하고 종료해야 한다', async () => {
     // given
     const { existsSync } = await import('node:fs');
-    const { loadConfig } = await import('../../packages/woofer/src/config/loadConfig');
+    const { loadConfig } = await import('../src/config/loadConfig');
     vi.mocked(loadConfig).mockResolvedValue(baseConfig);
     vi.mocked(existsSync).mockImplementation((p) => !String(p).endsWith('/ios'));
 
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const processSpy = vi.spyOn(process, 'exit').mockImplementation(() => undefined as never);
 
-    const { sync } = await import('../../packages/woofer/src/sync/sync');
+    const { sync } = await import('../src/sync/sync');
 
     // when
     await sync('/project');
@@ -85,14 +85,14 @@ describe('sync', () => {
   it('android/ 디렉터리가 없으면 에러 메시지를 출력하고 종료해야 한다', async () => {
     // given
     const { existsSync } = await import('node:fs');
-    const { loadConfig } = await import('../../packages/woofer/src/config/loadConfig');
+    const { loadConfig } = await import('../src/config/loadConfig');
     vi.mocked(loadConfig).mockResolvedValue(baseConfig);
     vi.mocked(existsSync).mockImplementation((p) => !String(p).endsWith('/android'));
 
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const processSpy = vi.spyOn(process, 'exit').mockImplementation(() => undefined as never);
 
-    const { sync } = await import('../../packages/woofer/src/sync/sync');
+    const { sync } = await import('../src/sync/sync');
 
     // when
     await sync('/project');
@@ -105,16 +105,16 @@ describe('sync', () => {
   it('config에 ios 블록이 없으면 iOS sync 함수들이 호출되지 않아야 한다', async () => {
     // given
     const { existsSync } = await import('node:fs');
-    const { loadConfig } = await import('../../packages/woofer/src/config/loadConfig');
+    const { loadConfig } = await import('../src/config/loadConfig');
     const { ios: _ios, ...configWithoutIos } = baseConfig;
     vi.mocked(loadConfig).mockResolvedValue(configWithoutIos);
     vi.mocked(existsSync).mockReturnValue(true);
 
-    const { syncIosInfoPlist } = await import('../../packages/woofer/src/sync/ios/syncIosInfoPlist');
-    const { syncIosPbxproj } = await import('../../packages/woofer/src/sync/ios/syncIosPbxproj');
-    const { syncIosIcons } = await import('../../packages/woofer/src/sync/ios/syncIosIcons');
-    const { syncIosSplash } = await import('../../packages/woofer/src/sync/ios/syncIosSplash');
-    const { sync } = await import('../../packages/woofer/src/sync/sync');
+    const { syncIosInfoPlist } = await import('../src/sync/ios/syncIosInfoPlist');
+    const { syncIosPbxproj } = await import('../src/sync/ios/syncIosPbxproj');
+    const { syncIosIcons } = await import('../src/sync/ios/syncIosIcons');
+    const { syncIosSplash } = await import('../src/sync/ios/syncIosSplash');
+    const { sync } = await import('../src/sync/sync');
 
     // when
     await sync('/project');
@@ -129,16 +129,16 @@ describe('sync', () => {
   it('config에 android 블록이 없으면 Android sync 함수들이 호출되지 않아야 한다', async () => {
     // given
     const { existsSync } = await import('node:fs');
-    const { loadConfig } = await import('../../packages/woofer/src/config/loadConfig');
+    const { loadConfig } = await import('../src/config/loadConfig');
     const { android: _android, ...configWithoutAndroid } = baseConfig;
     vi.mocked(loadConfig).mockResolvedValue(configWithoutAndroid);
     vi.mocked(existsSync).mockReturnValue(true);
 
-    const { syncAndroidStrings } = await import('../../packages/woofer/src/sync/android/syncAndroidStrings');
-    const { syncAndroidBuildGradle } = await import('../../packages/woofer/src/sync/android/syncAndroidBuildGradle');
-    const { syncAndroidIcons } = await import('../../packages/woofer/src/sync/android/syncAndroidIcons');
-    const { syncAndroidSplash } = await import('../../packages/woofer/src/sync/android/syncAndroidSplash');
-    const { sync } = await import('../../packages/woofer/src/sync/sync');
+    const { syncAndroidStrings } = await import('../src/sync/android/syncAndroidStrings');
+    const { syncAndroidBuildGradle } = await import('../src/sync/android/syncAndroidBuildGradle');
+    const { syncAndroidIcons } = await import('../src/sync/android/syncAndroidIcons');
+    const { syncAndroidSplash } = await import('../src/sync/android/syncAndroidSplash');
+    const { sync } = await import('../src/sync/sync');
 
     // when
     await sync('/project');
@@ -153,12 +153,12 @@ describe('sync', () => {
   it('sync 완료 후 변경된 파일 목록을 출력해야 한다', async () => {
     // given
     const { existsSync } = await import('node:fs');
-    const { loadConfig } = await import('../../packages/woofer/src/config/loadConfig');
+    const { loadConfig } = await import('../src/config/loadConfig');
     vi.mocked(loadConfig).mockResolvedValue(baseConfig);
     vi.mocked(existsSync).mockReturnValue(true);
 
     const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
-    const { sync } = await import('../../packages/woofer/src/sync/sync');
+    const { sync } = await import('../src/sync/sync');
 
     // when
     await sync('/project');

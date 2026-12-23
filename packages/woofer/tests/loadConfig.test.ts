@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import path from 'node:path';
 
-vi.mock('../../packages/woofer/src/config/defineConfig', () => ({
+vi.mock('../src/config/defineConfig', () => ({
   defineConfig: (c: unknown) => c,
 }));
 
@@ -29,7 +29,7 @@ describe('loadConfig', () => {
       () => ({ default: configFixture }),
     );
 
-    const { loadConfig } = await import('../../packages/woofer/src/config/loadConfig');
+    const { loadConfig } = await import('../src/config/loadConfig');
 
     // when
     const result = await loadConfig('/project');
@@ -46,7 +46,7 @@ describe('loadConfig', () => {
       () => { throw new Error('Cannot find module'); },
     );
 
-    const { loadConfig } = await import('../../packages/woofer/src/config/loadConfig');
+    const { loadConfig } = await import('../src/config/loadConfig');
 
     // when / then
     await expect(loadConfig('/empty-project')).rejects.toThrow(

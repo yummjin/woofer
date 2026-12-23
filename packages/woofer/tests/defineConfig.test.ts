@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { defineConfig } from '../../packages/woofer/src/config/defineConfig';
+import { defineConfig } from '../src/config/defineConfig';
 
 describe('defineConfig', () => {
   it('유효한 설정 객체를 전달하면 그대로 반환해야 한다', () => {

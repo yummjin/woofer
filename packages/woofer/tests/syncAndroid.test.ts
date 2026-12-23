@@ -32,7 +32,7 @@ describe('syncAndroidStrings', () => {
       `<resources>\n    <string name="app_name">OldName</string>\n</resources>`,
     ));
 
-    const { syncAndroidStrings } = await import('../../packages/woofer/src/sync/android/syncAndroidStrings');
+    const { syncAndroidStrings } = await import('../src/sync/android/syncAndroidStrings');
 
     // when
     await syncAndroidStrings({ projectDir: '/project', appName: 'My App' });
@@ -57,7 +57,7 @@ android {
     }
 }`));
 
-    const { syncAndroidBuildGradle } = await import('../../packages/woofer/src/sync/android/syncAndroidBuildGradle');
+    const { syncAndroidBuildGradle } = await import('../src/sync/android/syncAndroidBuildGradle');
 
     // when
     await syncAndroidBuildGradle({
@@ -79,7 +79,7 @@ android {
 describe('syncAndroidIcons', () => {
   it('mipmap-mdpi ~ mipmap-xxxhdpi 각 폴더에 ic_launcher.png가 생성되어야 한다', async () => {
     // given
-    const { syncAndroidIcons } = await import('../../packages/woofer/src/sync/android/syncAndroidIcons');
+    const { syncAndroidIcons } = await import('../src/sync/android/syncAndroidIcons');
 
     // when
     await syncAndroidIcons({ projectDir: '/project', iconPath: '/project/assets/icon.png' });
@@ -94,7 +94,7 @@ describe('syncAndroidIcons', () => {
 
   it('adaptiveIcon foregroundImage가 있으면 각 mipmap 폴더에 ic_launcher_foreground.png가 생성되어야 한다', async () => {
     // given
-    const { syncAndroidIcons } = await import('../../packages/woofer/src/sync/android/syncAndroidIcons');
+    const { syncAndroidIcons } = await import('../src/sync/android/syncAndroidIcons');
 
     // when
     await syncAndroidIcons({
@@ -113,7 +113,7 @@ describe('syncAndroidSplash', () => {
   it('스플래시 이미지를 res/drawable/splash.png에 저장해야 한다', async () => {
     // given
     const { copyFile } = await import('node:fs/promises');
-    const { syncAndroidSplash } = await import('../../packages/woofer/src/sync/android/syncAndroidSplash');
+    const { syncAndroidSplash } = await import('../src/sync/android/syncAndroidSplash');
 
     // when
     await syncAndroidSplash({

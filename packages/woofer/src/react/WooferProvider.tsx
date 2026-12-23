@@ -2,8 +2,9 @@
 
 import React, { createContext, useContext, useMemo } from 'react';
 
-import { BridgeClient, platform } from '@woofer-kit/core';
-import type { WooferBridgeConfig } from '@woofer-kit/core';
+import { BridgeClient } from '../bridge/BridgeClient';
+import type { WooferBridgeConfig } from '../bridge/types';
+import { platform } from '../platform/detect';
 
 /** WooferProvider configuration */
 export interface WooferConfig {

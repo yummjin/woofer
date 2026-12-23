@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { WooferConfig } from '../../packages/woofer/src/config/defineConfig';
+import type { WooferConfig } from '../src/config/defineConfig';
 
 const mockSharp = {
   metadata: vi.fn(),
@@ -26,7 +26,7 @@ describe('validateAssets', () => {
       !String(p).includes('icon.png'),
     );
 
-    const { validateAssets } = await import('../../packages/woofer/src/sync/validateAssets');
+    const { validateAssets } = await import('../src/sync/validateAssets');
     const config = {
       icon: './assets/icon.png',
       splash: { image: './assets/splash.png', backgroundColor: '#fff', resizeMode: 'contain' as const },
@@ -44,7 +44,7 @@ describe('validateAssets', () => {
     vi.mocked(existsSync).mockReturnValue(true);
     mockSharp.metadata.mockResolvedValue({ format: 'jpeg', width: 1024, height: 1024 });
 
-    const { validateAssets } = await import('../../packages/woofer/src/sync/validateAssets');
+    const { validateAssets } = await import('../src/sync/validateAssets');
     const config = {
       icon: './assets/icon.jpg',
       splash: { image: './assets/splash.png', backgroundColor: '#fff', resizeMode: 'contain' as const },
@@ -66,7 +66,7 @@ describe('validateAssets', () => {
 
     const consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    const { validateAssets } = await import('../../packages/woofer/src/sync/validateAssets');
+    const { validateAssets } = await import('../src/sync/validateAssets');
     const config = {
       icon: './assets/icon.png',
       splash: { image: './assets/splash.png', backgroundColor: '#fff', resizeMode: 'contain' as const },
@@ -89,7 +89,7 @@ describe('validateAssets', () => {
     );
     mockSharp.metadata.mockResolvedValue({ format: 'png', width: 1024, height: 1024 });
 
-    const { validateAssets } = await import('../../packages/woofer/src/sync/validateAssets');
+    const { validateAssets } = await import('../src/sync/validateAssets');
     const config = {
       icon: './assets/icon.png',
       splash: { image: './assets/splash.png', backgroundColor: '#fff', resizeMode: 'contain' as const },
