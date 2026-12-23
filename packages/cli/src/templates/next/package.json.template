@@ -10,9 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "woofer": "^0.1.0",
-    "@woofer-kit/core": "latest",
-    "@woofer-kit/next": "latest",
+    "woofer": "latest",
     "next": "^15.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# iOS
+ios/DerivedData/
+ios/.build/
+ios/*.xcworkspace/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db

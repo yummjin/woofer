@@ -39,7 +39,8 @@ async function scaffold(options: ScaffoldOptions): Promise<void> {
   const { projectName, framework, uaScheme, packageName, webUrl } = options;
 
   const targetDir = path.resolve(process.cwd(), projectName);
-  const templateDir = path.join(__dirname, 'templates', framework);
+  const rootTemplateDir = path.join(__dirname, 'templates', 'root');
+  const webTemplateDir = path.join(__dirname, 'templates', framework);
   const nativeTemplateDir = path.join(__dirname, 'templates', 'native');
 
   if (fs.existsSync(targetDir)) {
@@ -53,27 +54,24 @@ async function scaffold(options: ScaffoldOptions): Promise<void> {
   fs.mkdirSync(targetDir, { recursive: true });
   const packagePath = packageName.replaceAll('.', '/');
   const webHost = new URL(webUrl).hostname;
-  copyTemplateDir(templateDir, targetDir, {
-    uaScheme,
-    packageName,
-    packagePath,
-    projectName,
-    webUrl,
-    webHost,
-  });
-  copyTemplateDir(nativeTemplateDir, targetDir, {
-    uaScheme,
-    packageName,
-    packagePath,
-    projectName,
-    webUrl,
-    webHost,
-  });
+  const vars = { uaScheme, packageName, packagePath, projectName, webUrl, webHost };
+
+  copyTemplateDir(rootTemplateDir, targetDir, vars);
+  copyTemplateDir(webTemplateDir, path.join(targetDir, 'web'), vars);
+  copyTemplateDir(nativeTemplateDir, targetDir, vars);
 
   spinner.stop('Done!');
 
   p.note(
-    [`cd ${projectName}`, 'pnpm install', 'pnpm sync', 'pnpm dev'].join('\n'),
+    [
+      `cd ${projectName}`,
+      '',
+      '# Install web dependencies:',
+      'cd web && pnpm install',
+      '',
+      '# After adding assets/icon.png and assets/splash.png:',
+      'woofer sync',
+    ].join('\n'),
     'Next steps',
   );
 
