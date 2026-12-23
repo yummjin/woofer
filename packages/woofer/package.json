@@ -1,6 +1,6 @@
 {
   "name": "woofer-kit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "WebView bridge and CLI toolkit for woofer",
   "license": "MIT",
   "type": "module",

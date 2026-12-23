@@ -11,7 +11,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 
 if (args[0] === '--version' || args[0] === '-v') {
-  console.log('0.1.0');
+  console.log('0.2.0');
   process.exit(0);
 }
 
