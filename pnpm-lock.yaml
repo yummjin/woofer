@@ -32,7 +32,7 @@ importers:
       react-dom:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
-      woofer:
+      woofer-kit:
         specifier: workspace:*
         version: link:../../packages/woofer
     devDependencies:

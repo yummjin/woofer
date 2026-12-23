@@ -1,5 +1,5 @@
 {
-  "name": "woofer",
+  "name": "woofer-kit",
   "version": "0.1.1",
   "description": "WebView bridge and CLI toolkit for woofer",
   "license": "MIT",

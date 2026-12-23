@@ -1,6 +1,6 @@
 'use client';
 
-import { useBridge, useWoofer } from 'woofer/react';
+import { useBridge, useWoofer } from 'woofer-kit/react';
 
 export default function Page() {
   const { isInApp, platform } = useWoofer();

@@ -1,4 +1,4 @@
-import { defineConfig } from 'woofer';
+import { defineConfig } from 'woofer-kit';
 
 export default defineConfig({
   name: '{{projectName}}',

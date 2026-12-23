@@ -11,7 +11,7 @@ Register bridge commands once and call them from anywhere. No glue code, no plat
 
 | Package                              | Description                                                                 |
 | ------------------------------------ | --------------------------------------------------------------------------- |
-| [`woofer`](./packages/woofer)        | Bridge client, platform detection, deeplink, Next.js adapter, and React hooks |
+| [`woofer-kit`](./packages/woofer)        | Bridge client, platform detection, deeplink, Next.js adapter, and React hooks |
 | [`create-woofer`](./packages/cli)    | Scaffold CLI to get started in seconds                                      |
 | [`woofer-android`](./native/android) | Android WebView shell library (Kotlin)                                      |
 | [`woofer-ios`](./native/ios)         | iOS WKWebView shell library (Swift)                                         |
@@ -27,12 +27,12 @@ npx create-woofer my-app
 **Or add to an existing Next.js project:**
 
 ```bash
-pnpm add woofer
+pnpm add woofer-kit
 ```
 
 ```tsx
 // app/layout.tsx
-import { WooferProvider } from "woofer/react";
+import { WooferProvider } from "woofer-kit/react";
 
 export default function RootLayout({
   children,
@@ -53,7 +53,7 @@ export default function RootLayout({
 
 ```ts
 // middleware.ts
-import { createWooferMiddleware } from "woofer/next";
+import { createWooferMiddleware } from "woofer-kit/next";
 
 export default createWooferMiddleware({
   publicPaths: ["/login", "/api/auth"],
@@ -68,7 +68,7 @@ export const config = {
 ```tsx
 // any client component
 "use client";
-import { useBridge, useWoofer } from "woofer/react";
+import { useBridge, useWoofer } from "woofer-kit/react";
 
 export default function Page() {
   const { isInApp } = useWoofer();
