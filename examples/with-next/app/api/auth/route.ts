@@ -1,4 +1,4 @@
-import { CookieSessionStore, createWooferRouteHandler } from '@woofer-kit/next';
+import { CookieSessionStore, createWooferRouteHandler } from 'woofer/next';
 
 /**
  * OAuth 콜백 Route Handler 예시.

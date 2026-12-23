@@ -1,4 +1,4 @@
-import { createWooferMiddleware } from '@woofer-kit/next/middleware';
+import { createWooferMiddleware } from 'woofer/next';
 
 export default createWooferMiddleware({
   publicPaths: ['/login', '/api/auth'],

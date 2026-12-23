@@ -39,14 +39,14 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Publish @woofer-kit/core
+      - name: Publish create-woofer
         run: npm publish --access public
-        working-directory: packages/core
+        working-directory: packages/cli
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
-      - name: Publish @woofer-kit/next
+      - name: Publish woofer
         run: npm publish --access public
-        working-directory: packages/next
+        working-directory: packages/woofer
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
